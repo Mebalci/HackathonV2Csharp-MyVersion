@@ -2,7 +2,7 @@
 using CourseApp.EntityLayer.Dto.RegistrationDto;
 using CourseApp.EntityLayer.Entity;
 
-namespace CourseApp.ServiceLayer.Mapping;
+namespace CourseApp.BusinessLayer.Mapping;
 
 public class RegistrationMapping:Profile
 {
@@ -20,7 +20,6 @@ public class RegistrationMapping:Profile
         CreateMap<Registration, GetByIdRegistrationDetailDto>()
             .ForMember(dst => dst.CourseName, opt => opt.MapFrom(src => src.Course!.CourseName))
             .ForMember(dst => dst.StudentName, opt => opt.MapFrom(SRC => SRC.Student!.Name))
-            .ReverseMap();
-        CreateMap<Registration, MissingRegistrationMappingDto>();
+            .ReverseMap();       
     }
 }

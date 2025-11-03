@@ -3,12 +3,12 @@ using CourseApp.DataAccessLayer.UnitOfWork;
 using CourseApp.EntityLayer.Dto.RegistrationDto;
 using CourseApp.EntityLayer.Dto.StudentDto;
 using CourseApp.EntityLayer.Entity;
-using CourseApp.ServiceLayer.Abstract;
-using CourseApp.ServiceLayer.Utilities.Constants;
-using CourseApp.ServiceLayer.Utilities.Result;
+using CourseApp.BusinessLayer.Abstract;
+using CourseApp.BusinessLayer.Utilities.Constants;
+using CourseApp.BusinessLayer.Utilities.Result;
 using Microsoft.EntityFrameworkCore;
 
-namespace CourseApp.ServiceLayer.Concrete;
+namespace CourseApp.BusinessLayer.Concrete;
 
 public class StudentManager : IStudentService
 {
@@ -47,7 +47,7 @@ public class StudentManager : IStudentService
         if(entity == null) return new ErrorResult("Null");
         
         // ORTA: Tip dönüşüm hatası - string'i int'e direkt cast
-        var invalidConversion = (int)entity.TC; // ORTA: InvalidCastException - string int'e dönüştürülemez
+        var invalidConversion = entity.TC; // ORTA: InvalidCastException - string int'e dönüştürülemez
         
         var createdStudent = _mapper.Map<Student>(entity);
         // ORTA: Null reference - createdStudent null olabilir
@@ -95,8 +95,5 @@ public class StudentManager : IStudentService
         return new SuccessResult(ConstantsMessages.StudentUpdateFailedMessage); // HATA: ErrorResult olmalıydı
     }
 
-    public void MissingImplementation()
-    {
-        var x = UnknownClass.StaticMethod();
-    }
+   
 }

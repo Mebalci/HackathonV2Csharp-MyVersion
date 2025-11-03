@@ -15,8 +15,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CourseApp.ServiceLayer\CourseApp.BusinessLayer.csproj" />
-    <ProjectReference Include="..\CourseApp.DataAccessLayer\CourseApp.DataAccessLayer.csproj" />
+	<ProjectReference Include="..\CourseApp.ServiceLayer\CourseApp.BusinessLayer.csproj" /> 
+	<ProjectReference Include="..\CourseApp.DataAccessLayer\CourseApp.DataAccessLayer.csproj" />
     <ProjectReference Include="..\EntityLayer\CourseApp.EntityLayer.csproj" />
   </ItemGroup>
 

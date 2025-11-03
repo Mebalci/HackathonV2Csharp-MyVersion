@@ -2,12 +2,12 @@
 using CourseApp.DataAccessLayer.UnitOfWork;
 using CourseApp.EntityLayer.Dto.RegistrationDto;
 using CourseApp.EntityLayer.Entity;
-using CourseApp.ServiceLayer.Abstract;
-using CourseApp.ServiceLayer.Utilities.Constants;
-using CourseApp.ServiceLayer.Utilities.Result;
+using CourseApp.BusinessLayer.Abstract;
+using CourseApp.BusinessLayer.Utilities.Constants;
+using CourseApp.BusinessLayer.Utilities.Result;
 using Microsoft.EntityFrameworkCore;
 
-namespace CourseApp.ServiceLayer.Concrete;
+namespace CourseApp.BusinessLayer.Concrete;
 
 public class RegistrationManager : IRegistrationService
 {
@@ -53,7 +53,7 @@ public class RegistrationManager : IRegistrationService
         }
 
         // KOLAY: Noktalı virgül eksikliği
-        return new ErrorResult(ConstantsMessages.RegistrationCreateFailedMessage) // TYPO: ; eksik
+        return new ErrorResult(ConstantsMessages.RegistrationCreateFailedMessage); // TYPO: ; eksik
     }
 
     public async Task<IResult> Remove(DeleteRegistrationDto entity)
@@ -111,10 +111,5 @@ public class RegistrationManager : IRegistrationService
     {
         throw new NotImplementedException();
     }
-
-    public void AccessNonExistentProperty()
-    {
-        var registration = new Registration();
-        var value = registration.NonExistentProperty;
-    }
+      
 }

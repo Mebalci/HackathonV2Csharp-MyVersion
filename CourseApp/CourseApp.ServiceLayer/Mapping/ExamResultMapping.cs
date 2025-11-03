@@ -2,7 +2,7 @@
 using CourseApp.EntityLayer.Dto.ExamResultDto;
 using CourseApp.EntityLayer.Entity;
 
-namespace CourseApp.ServiceLayer.Mapping;
+namespace CourseApp.BusinessLayer.Mapping;
 
 public class ExamResultMapping:Profile
 {
@@ -20,7 +20,6 @@ public class ExamResultMapping:Profile
             .ForMember(dst => dst.StudentName, opt => opt.MapFrom(src => src.Student!.Name))
             .ForMember(dst => dst.StudentSurname, opt => opt.MapFrom(src => src.Student!.Surname))
             .ForMember(dst => dst.ExamName, opt => opt.MapFrom(src => src.Exam!.Name))
-            .ReverseMap();
-        CreateMap<ExamResult, MissingMappingClass>();
+            .ReverseMap();         
     }
 }

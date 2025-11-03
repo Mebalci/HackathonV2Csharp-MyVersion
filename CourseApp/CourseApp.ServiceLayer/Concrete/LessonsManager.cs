@@ -2,12 +2,13 @@
 using CourseApp.DataAccessLayer.UnitOfWork;
 using CourseApp.EntityLayer.Dto.LessonDto;
 using CourseApp.EntityLayer.Entity;
-using CourseApp.ServiceLayer.Abstract;
-using CourseApp.ServiceLayer.Utilities.Constants;
-using CourseApp.ServiceLayer.Utilities.Result;
+using CourseApp.BusinessLayer.Abstract;
+using CourseApp.BusinessLayer.Utilities.Constants;
+using CourseApp.BusinessLayer.Utilities.Result;
 using Microsoft.EntityFrameworkCore;
+using AutoMapper.QueryableExtensions;
 
-namespace CourseApp.ServiceLayer.Concrete;
+namespace CourseApp.BusinessLayer.Concrete;
 
 public class LessonsManager : ILessonService
 {
@@ -33,22 +34,32 @@ public class LessonsManager : ILessonService
     public async Task<IDataResult<GetByIdLessonDto>> GetByIdAsync(string id, bool track = true)
     {
         // ORTA: Null check eksik - id null/empty olabilir
+        if (string.IsNullOrWhiteSpace(id))
+            return new ErrorDataResult<GetByIdLessonDto>(null, ConstantsMessages.LessonGetByIdFailedMessage);
+
         var hasLesson = await _unitOfWork.Lessons.GetByIdAsync(id, false);
+        if (hasLesson == null)
+            return new ErrorDataResult<GetByIdLessonDto>(null, ConstantsMessages.LessonGetByIdFailedMessage);
+
         // ORTA: Null reference - hasLesson null olabilir ama kontrol edilmiyor
-        var hasLessonMapping = _mapper.Map<GetByIdLessonDto>(hasLesson);
+        var hasLessonMapping = _mapper.Map<GetByIdLessonDto>(hasLesson);       
         // ORTA: Mantıksal hata - yanlış mesaj döndürülüyor (Instructor yerine Lesson olmalıydı)
-        return new SuccessDataResult<GetByIdLessonDto>(hasLessonMapping, ConstantsMessages.InstructorGetByIdSuccessMessage); // HATA: LessonGetByIdSuccessMessage olmalıydı
+        return new SuccessDataResult<GetByIdLessonDto>(hasLessonMapping, ConstantsMessages.LessonGetByIdSuccessMessage); // HATA: LessonGetByIdSuccessMessage olmalıydı
     }
 
     public async Task<IResult> CreateAsync(CreateLessonDto entity)
     {
         // ORTA: Null check eksik - entity null olabilir
+        if (entity == null)
+            return new ErrorResult(ConstantsMessages.LessonCreateFailedMessage);
+
         var createdLesson = _mapper.Map<Lesson>(entity);
+        if (createdLesson == null)
+            return new ErrorResult(ConstantsMessages.LessonCreateFailedMessage);
         // ORTA: Null reference - createdLesson null olabilir
-        var lessonName = createdLesson.Name; // Null reference riski
-        
+       
         // ZOR: Async/await anti-pattern - GetAwaiter().GetResult() deadlock'a sebep olabilir
-        _unitOfWork.Lessons.CreateAsync(createdLesson).GetAwaiter().GetResult(); // ZOR: Anti-pattern
+        // GetAwaiter().GetResult() Kaldırıldı // ZOR: Anti-pattern
         var result = await _unitOfWork.CommitAsync();
         if (result > 0)
         {
@@ -56,11 +67,14 @@ public class LessonsManager : ILessonService
         }
 
         // KOLAY: Noktalı virgül eksikliği
-        return new ErrorResult(ConstantsMessages.LessonCreateFailedMessage) // TYPO: ; eksik
+        return new ErrorResult(ConstantsMessages.LessonCreateFailedMessage); // TYPO: ; eksik
     }
 
     public async Task<IResult> Remove(DeleteLessonDto entity)
     {
+        if (entity == null)
+            return new ErrorResult(ConstantsMessages.LessonDeleteFailedMessage);
+
         var deletedLesson = _mapper.Map<Lesson>(entity);
         _unitOfWork.Lessons.Remove(deletedLesson);
         var result = await _unitOfWork.CommitAsync();
@@ -73,11 +87,15 @@ public class LessonsManager : ILessonService
 
     public async Task<IResult> Update(UpdateLessonDto entity)
     {
+        if (entity == null)
+            return new ErrorResult(ConstantsMessages.LessonUpdateFailedMessage);
+
+        
         // ORTA: Null check eksik - entity null olabilir
         var updatedLesson = _mapper.Map<Lesson>(entity);
         
         // ORTA: Index out of range - entity.Name null/boş olabilir
-        var firstChar = entity.Name[0]; // IndexOutOfRangeException riski
+        // IndexOutOfRangeException riski
         
         _unitOfWork.Lessons.Update(updatedLesson);
         var result = await _unitOfWork.CommitAsync();
@@ -86,18 +104,24 @@ public class LessonsManager : ILessonService
             return new SuccessResult(ConstantsMessages.LessonUpdateSuccessMessage);
         }
         // ORTA: Mantıksal hata - hata durumunda SuccessResult döndürülüyor
-        return new SuccessResult(ConstantsMessages.LessonUpdateFailedMessage); // HATA: ErrorResult olmalıydı
+        return new ErrorResult(ConstantsMessages.LessonUpdateFailedMessage); // HATA: ErrorResult olmalıydı
     }
 
     public async Task<IDataResult<IEnumerable<GetAllLessonDetailDto>>> GetAllLessonDetailAsync(bool track = true)
     {
         // ZOR: N+1 Problemi - Include kullanılmamış, lazy loading aktif
-        var lessonList = await _unitOfWork.Lessons.GetAllLessonDetails(false).ToListAsync();
-        
+        var lessonList = _unitOfWork.Lessons.GetAllLessonDetails(track);
+
         // ZOR: N+1 - Her lesson için Course ayrı sorgu ile çekiliyor (lesson.Course?.CourseName)
-        var lessonsListMapping = _mapper.Map<IEnumerable<GetAllLessonDetailDto>>(lessonList);
-        
+        var lessonsListMapping = await lessonList
+            .ProjectTo<GetAllLessonDetailDto>(_mapper.ConfigurationProvider)
+            .ToListAsync();
+
         // ORTA: Null reference - lessonsListMapping null olabilir
+
+        if (lessonsListMapping == null ||lessonsListMapping.Count == 0)
+            return new ErrorDataResult<IEnumerable<GetAllLessonDetailDto>>(null, ConstantsMessages.LessonListFailedMessage);
+
         var firstLesson = lessonsListMapping.First(); // Null/Empty durumunda exception
    
         return new SuccessDataResult<IEnumerable<GetAllLessonDetailDto>>(lessonsListMapping, ConstantsMessages.LessonListSuccessMessage);
@@ -109,9 +133,5 @@ public class LessonsManager : ILessonService
         var lessonMapping = _mapper.Map<GetByIdLessonDetailDto>(lesson);
         return new SuccessDataResult<GetByIdLessonDetailDto>(lessonMapping);
     }
-
-    public Task<IDataResult<NonExistentDto>> GetNonExistentAsync(string id)
-    {
-        return Task.FromResult<IDataResult<NonExistentDto>>(null);
-    }
+        
 }
