@@ -1,5 +1,5 @@
 using CourseApp.EntityLayer.Dto.ExamDto;
-using CourseApp.ServiceLayer.Abstract;
+using CourseApp.BusinessLayer.Abstract;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CourseApp.API.Controllers;
@@ -20,7 +20,7 @@ public class ExamsController : ControllerBase
     {
         // ZOR: N+1 Problemi - Her exam için ayrı sorgu
         var result = await _examService.GetAllAsync();
-        if (result.Success)
+        if (result.IsSuccess)
         {
             // ORTA: Null reference - result.Data null olabilir
             var exams = result.Data.ToList();
@@ -39,7 +39,7 @@ public class ExamsController : ControllerBase
     public async Task<IActionResult> GetById(string id)
     {
         var result = await _examService.GetByIdAsync(id);
-        if (result.Success)
+        if (result.IsSuccess)
         {
             return Ok(result);
         }
@@ -50,7 +50,7 @@ public class ExamsController : ControllerBase
     public async Task<IActionResult> Create([FromBody] CreateExamDto createExamDto)
     {
         var result = await _examService.CreateAsync(createExamDto);
-        if (result.Success)
+        if (result.IsSuccess)
         {
             return Ok(result);
         }
@@ -61,7 +61,7 @@ public class ExamsController : ControllerBase
     public async Task<IActionResult> Update([FromBody] UpdateExamDto updateExamDto)
     {
         var result = await _examService.Update(updateExamDto);
-        if (result.Success)
+        if (result.IsSuccess)
         {
             return Ok(result);
         }
@@ -72,7 +72,7 @@ public class ExamsController : ControllerBase
     public async Task<IActionResult> Delete([FromBody] DeleteExamDto deleteExamDto)
     {
         var result = await _examService.Remove(deleteExamDto);
-        if (result.Success)
+        if (result.IsSuccess)
         {
             return Ok(result);
         }

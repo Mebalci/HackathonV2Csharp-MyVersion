@@ -1,4 +1,4 @@
-﻿namespace CourseApp.ServiceLayer.Utilities.Result;
+﻿namespace CourseApp.BusinessLayer.Utilities.Result;
 
 public class SuccessResult:Result
 {
@@ -11,10 +11,5 @@ public class SuccessResult:Result
     public SuccessResult(string message):base(true,message) 
     {
 
-    }
-
-    private void UseUndefinedUtility()
-    {
-        var util = UndefinedUtilityClass.Create();
-    }
+    }  
 }

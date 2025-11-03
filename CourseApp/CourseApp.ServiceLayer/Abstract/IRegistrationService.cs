@@ -1,7 +1,7 @@
 ﻿using CourseApp.EntityLayer.Dto.RegistrationDto;
-using CourseApp.ServiceLayer.Utilities.Result;
+using CourseApp.BusinessLayer.Utilities.Result;
 
-namespace CourseApp.ServiceLayer.Abstract;
+namespace CourseApp.BusinessLayer.Abstract;
 
 public interface IRegistrationService
 {
