@@ -21,22 +21,28 @@ public class CourseManager : ICourseService
 
     public async Task<IDataResult<IEnumerable<GetAllCourseDto>>> GetAllAsync(bool track = true)
     {
-        // ZOR: N+1 Problemi - Her course için Instructor ayrı sorgu ile çekiliyor
-        var courseList = await _unitOfWork.Courses.GetAll(false).ToListAsync();
+        // ZOR: N+1 Problemi - Her course için Instructor ayrı sorgu ile çekiliyor        
 
-        // ZOR: N+1 - Include/ThenInclude kullanılmamış, lazy loading aktif
-        var result = courseList.Select(course => new GetAllCourseDto
-        {
-            CourseName = course.CourseName,
-            CreatedDate = course.CreatedDate,
-            EndDate = course.EndDate,
-            Id = course.ID,
-            InstructorID = course.InstructorID,
-            // ZOR: Her course için ayrı sorgu - course.Instructor?.Name çekiliyor
-            // ORTA: Null reference riski - course null olabilir
-            IsActive = course.IsActive,
-            StartDate = course.StartDate
-        }).ToList();
+        // ZOR: N+1 - Include/ThenInclude kullanılmamış, lazy loading aktif        
+
+        var result = await _unitOfWork.Courses
+            .GetAll(false)
+            .Select(course => new GetAllCourseDto
+            {
+                CourseName = course.CourseName,
+                CreatedDate = course.CreatedDate,
+                EndDate = course.EndDate,
+                Id = course.ID,
+                InstructorID = course.InstructorID,
+                // ZOR: Her course için ayrı sorgu - course.Instructor?.Name çekiliyor
+                // ORTA: Null reference riski - course null olabilir
+                IsActive = course.IsActive,
+                StartDate = course.StartDate
+            })
+            .ToListAsync();
+
+        if (result.Count == 0)
+            return new ErrorDataResult<IEnumerable<GetAllCourseDto>>(null, ConstantsMessages.CourseListFailedMessage);
 
         // ORTA: Index out of range - result boş olabilir
         var firstCourse = result[0]; // IndexOutOfRangeException riski
@@ -46,9 +52,13 @@ public class CourseManager : ICourseService
 
     public async Task<IDataResult<GetByIdCourseDto>> GetByIdAsync(Guid id, bool track = true)
     {
+        if (id == Guid.Empty)
+            return new ErrorDataResult<GetByIdCourseDto>(null, ConstantsMessages.CourseGetByIdFailedMessage);
         // ORTA: Null check eksik - id null/empty olabilir
         // ORTA: Null reference exception - hasCourse null olabilir ama kontrol edilmiyor
         var hasCourse = await _unitOfWork.Courses.GetByIdAsync(id, track);
+        if (hasCourse is null)
+            return new ErrorDataResult<GetByIdCourseDto>(null, ConstantsMessages.CourseGetByIdFailedMessage);
 
         // ORTA: Null reference - hasCourse null ise NullReferenceException
         var course = new GetByIdCourseDto
