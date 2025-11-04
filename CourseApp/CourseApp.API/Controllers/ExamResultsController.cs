@@ -37,7 +37,7 @@ public class ExamResultsController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(string id)
+    public async Task<IActionResult> GetById(Guid id)
     {
         var result = await _examResultService.GetByIdAsync(id);
         if (result.IsSuccess)
@@ -59,7 +59,7 @@ public class ExamResultsController : ControllerBase
     }
 
     [HttpGet("detail/{id}")]
-    public async Task<IActionResult> GetByIdDetail(string id)
+    public async Task<IActionResult> GetByIdDetail(Guid id)
     {
         var result = await _examResultService.GetByIdExamResultDetailAsync(id);
         if (result.IsSuccess)

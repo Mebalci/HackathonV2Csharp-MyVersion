@@ -8,7 +8,7 @@ namespace CourseApp.BusinessLayer.Abstract;
 public interface ICourseService
 {
     Task<IDataResult<IEnumerable<GetAllCourseDto>>> GetAllAsync(bool track = true);
-    Task<IDataResult<GetByIdCourseDto>> GetByIdAsync(string id, bool track = true);
+    Task<IDataResult<GetByIdCourseDto>> GetByIdAsync(Guid id, bool track = true);
     Task<IResult> CreateAsync(CreateCourseDto entity);
     Task<IResult> Update(UpdateCourseDto entity);
     Task<IResult> Remove(DeleteCourseDto entity);

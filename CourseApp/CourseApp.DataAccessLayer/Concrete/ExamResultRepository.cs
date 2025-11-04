@@ -24,7 +24,7 @@ public class ExamResultRepository : GenericRepository<ExamResult>, IExamResultRe
                     .Include(er => er.Exam);
     }
 
-    public async Task<ExamResult> GetByIdExamResultDetailAsync(string id, bool track = true)
+    public async Task<ExamResult> GetByIdExamResultDetailAsync(Guid id, bool track = true)
     {
         var query = _dbSet.AsQueryable();
         if (!track)

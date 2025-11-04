@@ -34,7 +34,7 @@ public class ExamManager : IExamService
     }
 
    
-    public async Task<IDataResult<GetByIdExamDto>> GetByIdAsync(string id, bool track = true)
+    public async Task<IDataResult<GetByIdExamDto>> GetByIdAsync(Guid id, bool track = true)
     {
         var hasExam = await _unitOfWork.Exams.GetByIdAsync(id, false);
         var examResultMapping = _mapper.Map<GetByIdExamDto>(hasExam);

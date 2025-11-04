@@ -27,7 +27,7 @@ public class RegistrationsController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(string id)
+    public async Task<IActionResult> GetById(Guid id)
     {
         var result = await _registrationService.GetByIdAsync(id);
         if (result.IsSuccess)
@@ -49,7 +49,7 @@ public class RegistrationsController : ControllerBase
     }
 
     [HttpGet("detail/{id}")]
-    public async Task<IActionResult> GetByIdDetail(string id)
+    public async Task<IActionResult> GetByIdDetail(Guid id)
     {
         var result = await _registrationService.GetByIdRegistrationDetailAsync(id);
         if (result.IsSuccess)

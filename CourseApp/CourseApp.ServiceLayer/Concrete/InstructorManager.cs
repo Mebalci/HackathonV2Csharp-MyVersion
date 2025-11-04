@@ -30,13 +30,20 @@ public class InstructorManager : IInstructorService
         return new SuccessDataResult<IEnumerable<GetAllInstructorDto>>(instructorListMapping, ConstantsMessages.InstructorListSuccessMessage);
     }
 
-    public async Task<IDataResult<GetByIdInstructorDto>> GetByIdAsync(string id, bool track = true)
+    public async Task<IDataResult<GetByIdInstructorDto>> GetByIdAsync(Guid id, bool track = true)
     {
+        if (id == Guid.Empty)
+            return new ErrorDataResult<GetByIdInstructorDto>(null, ConstantsMessages.InstructorGetByIdFailedMessage);
+
         // ORTA: Null check eksik - id null/empty olabilir
         // ORTA: Index out of range - id çok kısa olabilir
-        var idPrefix = id[5]; // IndexOutOfRangeException riski
+        // IndexOutOfRangeException riski
         
         var hasInstructor = await _unitOfWork.Instructors.GetByIdAsync(id, false);
+
+        if (hasInstructor == null)
+            return new ErrorDataResult<GetByIdInstructorDto>(null, ConstantsMessages.InstructorGetByIdFailedMessage);
+
         // ORTA: Null reference - hasInstructor null olabilir ama kontrol edilmiyor
         var hasInstructorMapping = _mapper.Map<GetByIdInstructorDto>(hasInstructor);
         // ORTA: Null reference - hasInstructorMapping null olabilir

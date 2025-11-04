@@ -27,7 +27,7 @@ public class CoursesController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(string id)
+    public async Task<IActionResult> GetById(Guid id)
     {
         // KOLAY: Metod adı yanlış yazımı - GetByIdAsync yerine GetByIdAsnc
         var result = await _courseService.GetByIdAsync(id); // TYPO: Async yerine Asnc
