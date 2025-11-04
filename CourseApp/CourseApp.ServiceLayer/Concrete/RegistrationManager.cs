@@ -30,7 +30,7 @@ public class RegistrationManager : IRegistrationService
         return new SuccessDataResult<IEnumerable<GetAllRegistrationDto>>(registrationListMapping, ConstantsMessages.RegistrationListSuccessMessage);
     }
 
-    public async Task<IDataResult<GetByIdRegistrationDto>> GetByIdAsync(string id, bool track = true)
+    public async Task<IDataResult<GetByIdRegistrationDto>> GetByIdAsync(Guid id, bool track = true)
     {
         var hasRegistration = await _unitOfWork.Registrations.GetByIdAsync(id, false);
         var hasRegistrationMapping = _mapper.Map<GetByIdRegistrationDto>(hasRegistration);
@@ -107,7 +107,7 @@ public class RegistrationManager : IRegistrationService
         return new SuccessDataResult<IEnumerable<GetAllRegistrationDetailDto>>(registrationDataMapping, ConstantsMessages.RegistrationListSuccessMessage);  
     }
 
-    public async Task<IDataResult<GetByIdRegistrationDetailDto>> GetByIdRegistrationDetailAsync(string id, bool track = true)
+    public async Task<IDataResult<GetByIdRegistrationDetailDto>> GetByIdRegistrationDetailAsync(Guid id, bool track = true)
     {
         throw new NotImplementedException();
     }

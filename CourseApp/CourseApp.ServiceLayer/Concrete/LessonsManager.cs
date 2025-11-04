@@ -31,10 +31,10 @@ public class LessonsManager : ILessonService
         return new SuccessDataResult<IEnumerable<GetAllLessonDto>>(lessonListMapping, ConstantsMessages.LessonListSuccessMessage);
     }
 
-    public async Task<IDataResult<GetByIdLessonDto>> GetByIdAsync(string id, bool track = true)
+    public async Task<IDataResult<GetByIdLessonDto>> GetByIdAsync(Guid id, bool track = true)
     {
         // ORTA: Null check eksik - id null/empty olabilir
-        if (string.IsNullOrWhiteSpace(id))
+        if (id == Guid.Empty)
             return new ErrorDataResult<GetByIdLessonDto>(null, ConstantsMessages.LessonGetByIdFailedMessage);
 
         var hasLesson = await _unitOfWork.Lessons.GetByIdAsync(id, false);
@@ -127,7 +127,7 @@ public class LessonsManager : ILessonService
         return new SuccessDataResult<IEnumerable<GetAllLessonDetailDto>>(lessonsListMapping, ConstantsMessages.LessonListSuccessMessage);
     }
 
-    public async Task<IDataResult<GetByIdLessonDetailDto>> GetByIdLessonDetailAsync(string id, bool track = true)
+    public async Task<IDataResult<GetByIdLessonDetailDto>> GetByIdLessonDetailAsync(Guid id, bool track = true)
     {
         var lesson = await _unitOfWork.Lessons.GetByIdLessonDetailsAsync(id, false);
         var lessonMapping = _mapper.Map<GetByIdLessonDetailDto>(lesson);

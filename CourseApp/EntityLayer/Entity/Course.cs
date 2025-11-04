@@ -1,12 +1,16 @@
-﻿namespace CourseApp.EntityLayer.Entity;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace CourseApp.EntityLayer.Entity;
 
 public class Course : BaseEntity
 {
     public string? CourseName { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
-    public int Price { get; set; }  
-    public string? InstructorID { get; set; }
+
+    [Column(TypeName = "decimal(10,2)")]
+    public decimal Price { get; set; }  
+    public Guid? InstructorID { get; set; }
     public Instructor? Instructor { get; set; }
 
     //navigation property

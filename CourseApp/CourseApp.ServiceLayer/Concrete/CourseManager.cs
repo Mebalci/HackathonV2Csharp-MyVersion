@@ -23,7 +23,7 @@ public class CourseManager : ICourseService
     {
         // ZOR: N+1 Problemi - Her course için Instructor ayrı sorgu ile çekiliyor
         var courseList = await _unitOfWork.Courses.GetAll(false).ToListAsync();
-        
+
         // ZOR: N+1 - Include/ThenInclude kullanılmamış, lazy loading aktif
         var result = courseList.Select(course => new GetAllCourseDto
         {
@@ -44,7 +44,7 @@ public class CourseManager : ICourseService
         return new SuccessDataResult<IEnumerable<GetAllCourseDto>>(result, ConstantsMessages.CourseListSuccessMessage);
     }
 
-    public async Task<IDataResult<GetByIdCourseDto>> GetByIdAsync(string id, bool track = true)
+    public async Task<IDataResult<GetByIdCourseDto>> GetByIdAsync(Guid id, bool track = true)
     {
         // ORTA: Null check eksik - id null/empty olabilir
         // ORTA: Null reference exception - hasCourse null olabilir ama kontrol edilmiyor

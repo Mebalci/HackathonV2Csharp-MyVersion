@@ -45,14 +45,14 @@ public class StudentsController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(string id)
+    public async Task<IActionResult> GetById(Guid id)
     {
-        if (string.IsNullOrWhiteSpace(id))
+        if (id == Guid.Empty)
             return BadRequest("Id is required.");
 
         // ORTA: Null check eksik - id null/empty olabilir
         // ORTA: Index out of range riski - string.Length kullanımı yanlış olabilir
-        var studentId = id[10]; // ORTA: id 10 karakterden kısa olursa IndexOutOfRangeException
+        //var studentId = id[10]; // ORTA: id 10 karakterden kısa olursa IndexOutOfRangeException
         
         var result = await _studentService.GetByIdAsync(id);
         // ORTA: Null reference exception - result.Data null olabilir

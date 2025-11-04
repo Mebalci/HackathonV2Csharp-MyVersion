@@ -36,7 +36,7 @@ public class ExamsController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(string id)
+    public async Task<IActionResult> GetById(Guid id)
     {
         var result = await _examService.GetByIdAsync(id);
         if (result.IsSuccess)

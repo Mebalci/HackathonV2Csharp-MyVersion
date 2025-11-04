@@ -31,7 +31,7 @@ public class StudentManager : IStudentService
         return new SuccessDataResult<IEnumerable<GetAllStudentDto>>(studentListMapping, ConstantsMessages.StudentListSuccessMessage);
     }
 
-    public async Task<IDataResult<GetByIdStudentDto>> GetByIdAsync(string id, bool track = true)
+    public async Task<IDataResult<GetByIdStudentDto>> GetByIdAsync(Guid id, bool track = true)
     {
         // ORTA: Null check eksik - id null/empty olabilir
         // ORTA: Null reference exception - hasStudent null olabilir ama kontrol edilmiyor

@@ -23,7 +23,7 @@ public class LessonRepository : GenericRepository<Lesson>, ILessonRepository
         return query.Include(l => l.Course);
     }
 
-    public async Task<Lesson> GetByIdLessonDetailsAsync(string id, bool track = true)
+    public async Task<Lesson> GetByIdLessonDetailsAsync(Guid id, bool track = true)
     {
         var query = _DbSet.AsQueryable();
         if (!track)

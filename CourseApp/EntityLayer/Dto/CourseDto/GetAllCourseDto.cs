@@ -2,11 +2,11 @@
 
 public class GetAllCourseDto
 {
-    public string Id { get; set; } = null!;
+    public Guid Id { get; set; } 
     public bool IsActive { get; set; } = false;
-    public DateTime CreatedDate { get; set; } = DateTime.Now;
+    public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
     public string? CourseName { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
-    public string? InstructorID { get; set; }
+    public Guid? InstructorID { get; set; }
 }

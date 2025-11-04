@@ -36,7 +36,7 @@ public class ExamResultManager : IExamResultService
 
     }
 
-    public async Task<IDataResult<GetByIdExamResultDto>> GetByIdAsync(string id, bool track = true)
+    public async Task<IDataResult<GetByIdExamResultDto>> GetByIdAsync(Guid id, bool track = true)
     {
         var hasExamResult = await _unitOfWork.ExamResults.GetByIdAsync(id, false);
         var examResultMapping = _mapper.Map<GetByIdExamResultDto>(hasExamResult);
@@ -114,9 +114,9 @@ public class ExamResultManager : IExamResultService
         return new SuccessDataResult<IEnumerable<GetAllExamResultDetailDto>>(examResultListMapping, ConstantsMessages.ExamResultListSuccessMessage);
     }
 
-    public async Task<IDataResult<GetByIdExamResultDetailDto>> GetByIdExamResultDetailAsync(string id, bool track = true)
+    public async Task<IDataResult<GetByIdExamResultDetailDto>> GetByIdExamResultDetailAsync(Guid id, bool track = true)
     {
-        if (string.IsNullOrWhiteSpace(id))
+        if (id == Guid.Empty)
             return new ErrorDataResult<GetByIdExamResultDetailDto>(null, ConstantsMessages.ExamResultGetByIdFailedMessage);
                 
         var entity = await _unitOfWork.ExamResults.GetByIdExamResultDetailAsync(id, false);

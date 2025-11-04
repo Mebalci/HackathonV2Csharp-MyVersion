@@ -27,7 +27,7 @@ public class InstructorsController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(string id)
+    public async Task<IActionResult> GetById(Guid id)
     {
         var result = await _instructorService.GetByIdAsync(id);
         if (result.IsSuccess)

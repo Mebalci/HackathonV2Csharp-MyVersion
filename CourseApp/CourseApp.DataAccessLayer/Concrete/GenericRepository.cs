@@ -36,7 +36,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity
         return query.Where(predicate);
     }
 
-    public async Task<T> GetByIdAsync(string id, bool track = true)
+    public async Task<T> GetByIdAsync(Guid id, bool track = true)
     {
         var query = _dbSet.AsQueryable();
         if(!track)
