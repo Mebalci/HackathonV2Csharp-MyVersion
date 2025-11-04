@@ -28,8 +28,8 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity
     }
     public IQueryable<T> Where(Expression<Func<T, bool>> predicate,bool track)
     {
-        var query = _dbSet.AsQueryable();
-        if(!track)
+        var query = _dbSet.Where(predicate);
+        if (!track)
         {
             query = query.AsNoTracking();
         }
